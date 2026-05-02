@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-bg: #050608;
+  --color-card: #101218;
+  --color-accent: #7cff9b;
+  --color-border: #262a33;
+  --color-text-muted: #9a9a9a;
+  --color-navbar: #0b0d12;
+  --color-sidebar: #080a0f;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-white font-sans antialiased overflow-hidden;
+    min-height: 100vh;
+  }
+}
+
+.high-density-panel {
+  @apply bg-card border border-border rounded-xl;
+}
+
+.brand-logo-gradient {
+  background: radial-gradient(circle at top left, #7cff9b, #1c3b2a);
+  box-shadow: 0 0 15px rgba(124, 255, 155, 0.2);
+}
+
+.markdown-body {
+  @apply leading-relaxed text-gray-200 text-sm;
+}
+
+.markdown-body h1 {
+  @apply text-accent font-bold mt-8 mb-6 text-3xl font-serif italic;
+}
+
+.markdown-body h2 {
+  @apply text-accent/90 font-semibold mt-6 mb-4 text-xl;
+}
+
+.markdown-body p {
+  @apply mb-4 opacity-90;
+}
+
+.markdown-body em {
+  @apply text-accent/80 italic;
+}
+
+/* Scrollbar styling for high-density look */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-border hover:bg-accent/40 rounded-full;
+}
+
